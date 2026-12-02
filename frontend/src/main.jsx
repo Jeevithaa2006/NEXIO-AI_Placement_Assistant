@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { createRoot } from 'react-dom/client';
 import './style.css';
 
-const API = 'https://nexio-backend-xv4l.onrender.com/api';
+const API = 'https://nexio-backend-us.onrender.com/api';
 const VAPID_PUBLIC_KEY = 'BJtR8MtmEvDgHgGVtjcRwA2pkjIuuPJhZOa4TyZEumY1r8AlaQ2EZBAYIFjqCMZivDFo-FGjrI3YJn3ZRcvPdqM'
 
 async function api(path, options = {}) {
