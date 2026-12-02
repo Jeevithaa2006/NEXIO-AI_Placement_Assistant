@@ -13,16 +13,19 @@ import jwt
 from google import genai
 from pathlib import Path
 
-load_dotenv(Path(__file__).resolve().parent / ".env", override=True)
+load_dotenv(Path(__file__).resolve().parent / ".env", override=False)
 app = Flask(__name__)
 app.config["SECRET_KEY"] = os.getenv("JWT_SECRET", "dev-only-change-me")
+FRONTEND_ORIGIN = os.getenv("FRONTEND_ORIGIN", "http://localhost:5173")
+
 CORS(
     app,
     resources={
         r"/api/*": {
             "origins": [
                 "http://localhost:5173",
-                "http://127.0.0.1:5173"
+                "http://127.0.0.1:5173",
+                FRONTEND_ORIGIN
             ]
         }
     },
